@@ -120,7 +120,7 @@ linters:
       - linters:
           - govet
         path: _test.go$
-        text: 'fieldalignment: struct ((with .+ pointer bytes)|(of size .+)) could be .+'
+        text: 'fieldalignment:'
       - linters:
           - lll
         source: '^//go:generate '
