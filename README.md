@@ -6,7 +6,6 @@
 [![Go](https://github.com/peczenyj/isnil/actions/workflows/go.yml/badge.svg)](https://github.com/peczenyj/isnil/actions/workflows/go.yml)
 [![Lint](https://github.com/peczenyj/isnil/actions/workflows/lint.yml/badge.svg)](https://github.com/peczenyj/isnil/actions/workflows/lint.yml)
 [![codecov](https://codecov.io/gh/peczenyj/isnil/graph/badge.svg?token=9y6f3vGgpr)](https://codecov.io/gh/peczenyj/isnil)
-[![CodeQL Advanced](https://github.com/peczenyj/isnil/actions/workflows/codeql.yml/badge.svg)](https://github.com/peczenyj/isnil/actions/workflows/codeql.yml)
 [![Dependency Review](https://github.com/peczenyj/isnil/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/peczenyj/isnil/actions/workflows/dependency-review.yml)
 [![License](https://img.shields.io/github/license/peczenyj/isnil)](./LICENSE)
 [![Latest release](https://img.shields.io/github/release/peczenyj/isnil.svg)](https://github.com/peczenyj/isnil/releases/latest)
