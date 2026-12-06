@@ -7,15 +7,16 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/peczenyj/isnil"
-
 	"github.com/stretchr/testify/assert"
+
+	"github.com/peczenyj/isnil"
 )
 
 // Example demonstrates the problem isnil solves: typed nil interfaces.
 // When a pointer to a type that implements an interface is nil, the interface
 // itself is not nil because the interface contains type information.
-//nolint:govet,staticcheck // this is intentional - demonstrates the typed nil problem
+//
+//nolint:staticcheck // this is intentional - demonstrates the typed nil problem
 func Example() {
 	var err error = (*fs.PathError)(nil)
 	if err == nil {
@@ -38,7 +39,7 @@ func TestIsNil(t *testing.T) {
 	t.Parallel()
 
 	// Test cases organized by category for clarity and maintainability
-testCases := []struct {
+	testCases := []struct {
 		label    string
 		value    any
 		expected bool
@@ -72,9 +73,9 @@ testCases := []struct {
 		{"Pointer: non-nil **int (pointer to pointer)", pointerOf(pointerOf(1)), false},
 
 		// Unsafe pointers
-		{"Unsafe pointer: nil", unsafe.Pointer(nil), true},
-		{"Unsafe pointer: to nil *int", unsafe.Pointer(nilPointerOf[*int]()), true},
-		{"Unsafe pointer: to valid *int", unsafe.Pointer(pointerOf(1)), false},
+		{"Unsafe pointer: nil", unsafe.Pointer(nil), true},                          //nolint:gosec // G103: test input
+		{"Unsafe pointer: to nil *int", unsafe.Pointer(nilPointerOf[*int]()), true}, //nolint:gosec // G103: test input
+		{"Unsafe pointer: to valid *int", unsafe.Pointer(pointerOf(1)), false},      //nolint:gosec // G103: test input
 
 		// Interfaces
 		{"Interface: non-nil error", assert.AnError, false},
@@ -90,7 +91,6 @@ testCases := []struct {
 	}
 
 	for _, tt := range testCases {
-		tt := tt // capture for parallel execution
 		t.Run(tt.label, func(t *testing.T) {
 			t.Parallel()
 
@@ -124,7 +124,7 @@ func TestIsNilable(t *testing.T) {
 		{"Uint16", reflect.ValueOf(uint16(1)), false},
 		{"Uint32", reflect.ValueOf(uint32(1)), false},
 		{"Uint64", reflect.ValueOf(uint64(1)), false},
-		{"Uintptr", reflect.ValueOf(uintptr(unsafe.Pointer(nil))), false},
+		{"Uintptr", reflect.ValueOf(uintptr(unsafe.Pointer(nil))), false}, //nolint:gosec // G103: test input
 		{"Float32", reflect.ValueOf(float32(1.0)), false},
 		{"Float64", reflect.ValueOf(float64(1.0)), false},
 		{"Complex64", reflect.ValueOf(complex64(complex(1, 1))), false},
@@ -140,11 +140,10 @@ func TestIsNilable(t *testing.T) {
 		{"Map", reflect.ValueOf(map[int]any{}), true},
 		{"Pointer", reflect.ValueOf(pointerOf("pointer")), true},
 		{"Slice", reflect.ValueOf([]any{}), true},
-		{"UnsafePointer", reflect.ValueOf(unsafe.Pointer(nil)), true},
+		{"UnsafePointer", reflect.ValueOf(unsafe.Pointer(nil)), true}, //nolint:gosec // G103: test input
 	}
 
 	for _, tt := range testCases {
-		tt := tt // capture for parallel execution
 		t.Run(tt.label, func(t *testing.T) {
 			t.Parallel()
 
